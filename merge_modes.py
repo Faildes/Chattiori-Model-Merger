@@ -166,8 +166,10 @@ def similarity_add_difference(a, b, c, alpha, beta):
     # out = lerp(out, thr, sim)
     torch.lerp(out, thr, sim, out=out)
 
-    out = _match_mean_std_like_a(out, a)
-    return out.to(dtype=a_orig_dtype)
+    result = _match_mean_std_like_a(out, a)
+    # A constant tensor can bypass normalization and retain the cached buffer.
+    # Copy only in that case so a later same-shape merge cannot overwrite it.
+    return result.to(dtype=a_orig_dtype, copy=(result is out))
 
 def _rand_like_compat(ref: torch.Tensor, *, dtype=torch.float32, generator=None) -> torch.Tensor:
     if generator is None:

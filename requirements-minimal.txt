@@ -1,0 +1,8 @@
+# Floating-point CPU / CUDA merging and safetensors IO.
+# Install a torch build that matches your existing environment.
+torch
+numpy
+scipy
+safetensors
+filelock
+tqdm
